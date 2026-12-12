@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · razer-03</title>
+<meta name="description" content="Apps and projects by razer-03, with downloads.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">razer-03</div>
+  <h1>Projects</h1>
+  <p class="lead">Apps I build for myself, with every version available to download.</p>
+
+  <div class="grid">
+    <a class="card" href="docread/">
+      <div class="icon">d</div>
+      <h3>docRead</h3>
+      <p>A calm, distraction-free reader for EPUB, PDF and MOBI, with highlights, notes, reading stats and sync between Android and iPad.</p>
+      <div class="tags"><span class="tag">Android</span><span class="tag">iPad</span><span class="tag" id="docread-ver">APK</span></div>
+    </a>
+    <div class="card soon">
+      <div class="icon">+</div>
+      <h3>More soon</h3>
+      <p>New projects will appear here.</p>
+    </div>
+  </div>
+
+  <footer>Hosted free on GitHub Pages.</footer>
+</div>
+<script>
+fetch("https://api.github.com/repos/razer-03/razer-03.github.io/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(r => { if (r && r.tag_name) document.getElementById("docread-ver").textContent = "v" + r.tag_name.replace(/^.*-v/, ""); })
+  .catch(() => {});
+</script>
+</body>
+</html>
